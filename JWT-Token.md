@@ -49,11 +49,12 @@ HMACSHA256(
 ```
 Here's an example of a JWT: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9. eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ. SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
 
-### How to use JWT in .net core
+### How JWT validate request in .net core
+In ASP.NET Core API, you can validate JWT tokens using middleware. Here's a general outline of how to validate a request using a JWT token:
 1. Install Required Packages:
 Install-Package Microsoft.AspNetCore.Authentication.JwtBearer
 2. Configure JWT Authentication:
-In the Startup.cs file, configure JWT authentication in the ConfigureServices 
+In the Startup.cs file, configure JWT authentication in the ConfigureServices. **This configuration is validate JWT token **
 ```c#
  services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 .AddJwtBearer(options =>
@@ -70,15 +71,28 @@ In the Startup.cs file, configure JWT authentication in the ConfigureServices
     };
 });
 ```
-**ValidIssuer:** This is the issuer of the token, typically representing the identity provider. It should match the entity that issued the token. It could be the URL of your authentication server or a unique identifier.
+
+ValidateIssuer = true: This parameter specifies whether to validate the issuer (i.e., the entity that issued the token). Setting it to true ensures that the token's issuer matches the one specified in the ValidIssuer parameter.
+
+ValidateAudience = true: Similar to ValidateIssuer, this parameter specifies whether to validate the audience (i.e., the intended recipient of the token). Setting it to true ensures that the token's audience matches the one specified in the ValidAudience parameter.
+
+ValidateLifetime = true: This parameter specifies whether to validate the token's expiration time. Setting it to true ensures that the token hasn't expired.
+
+ValidateIssuerSigningKey = true: This parameter specifies whether to validate the signing key used to sign the token. Setting it to true ensures that the key used to sign the token matches the one specified in the IssuerSigningKey parameter.
+
+**ValidIssuer:**= Configuration["Jwt:Issuer"]: This parameter specifies the valid issuer of the JWT token. It should match the issuer specified in the token.This is the issuer of the token, typically representing the identity provider. It should match the entity that issued the token. It could be the URL of your authentication server or a unique identifier.
 Ex.
 Azure AD: https://login.microsoftonline.com/{tenant-id}
 IdentityServer: https://your-identity-server
 
-**ValidAudience: **This is the audience for whom the token is intended. It represents the recipient of the token. In the context of an API, this would typically be the identifier of your API.
+**ValidAudience:** = Configuration["Jwt:Audience"]: This parameter specifies the valid audience for the JWT token. It should match the audience specified in the token.This is the audience for whom the token is intended. It represents the recipient of the token. In the context of an API, this would typically be the identifier of your API.
 Ex. https://your-api.com
 
-3.Generate JWT Tokens:
+IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(Configuration["Jwt:SecretKey"])): This parameter specifies the key used to sign the JWT token. It creates a symmetric security key using the secret key specified in the configuration.
+
+
+### How to Generate JWT Tokens in .net core
+
 Create a method to generate JWT tokens. This can be done using a library like System.IdentityModel.Tokens.Jwt:
 
 ```csharp
