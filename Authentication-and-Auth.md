@@ -1,3 +1,98 @@
+## Types of authentication
+1. Cookie Authentication
+
+Stores the user’s identity in an encrypted cookie after login.
+
+Common in traditional web apps (MVC/Razor Pages).
+
+The cookie acts as a session token.
+
+Example: ASP.NET Identity uses this.
+```
+
+builder.Services.AddAuthentication("MyCookieAuth")
+    .AddCookie("MyCookieAuth", options =>
+    {
+        options.LoginPath = "/Account/Login";   // redirect if not logged in
+        options.AccessDeniedPath = "/Account/Denied";
+    });
+```
+
+3. OAuth2 / OpenID Connect
+
+Industry standard for delegated authentication & authorization.
+
+Works with external identity providers like:
+
+Azure AD / Microsoft Identity
+
+Google / Facebook / GitHub
+
+OIDC is built on top of OAuth2, adds user identity info.
+
+Used when integrating SSO (Single Sign-On).
+
+2. JWT (Bearer Token) Authentication
+
+Uses a JSON Web Token in the Authorization: Bearer <token> header.
+
+Stateless (no session stored on server).
+
+Common in Web APIs, Microservices, Mobile apps, SPA (Angular/React).
+
+Often combined with OAuth2/OpenID Connect.
+
+. API Key Authentication
+
+Client includes an API key in a header or query string.
+
+Simple but less secure than JWT/OAuth.
+
+Often used for service-to-service or public APIs.
+
+### What is Multi-factor (multi-cast) Authentication?
+
+I think you mean Multi-Factor Authentication (MFA) (sometimes people call it multi-step or multi-layer authentication).
+
+It means more than one authentication factor is required.
+
+Example:
+
+First factor → Something you know (Password, JWT, API Key).
+
+Second factor → Something you have (OTP via SMS/Email/App, Authenticator code).
+
+Optional third → Something you are (Biometric, fingerprint, face).
+
+2. Flow for OTP-based authentication after first login
+
+Step 1: User login (username/password or any auth)
+
+Validate credentials.
+
+If valid → mark user as "partially authenticated".
+
+Redirect to OTP verification page.
+
+Step 2: Generate OTP
+
+Generate 6-digit random code.
+
+Store in DB / cache (with expiry, e.g. 5 minutes).
+
+Send via Email/SMS.
+
+Step 3: Verify OTP
+
+User enters OTP.
+
+Validate OTP against DB/cache.
+
+If valid → issue full authentication cookie (or JWT).
+
+If invalid → reject and ask again.
+
+
 ### What is JSON Web Token?
 JSON Web Token (JWT) is a compact and self-contained way for securely transmitting information between parties as a JSON object. This information can be verified and trusted because it is digitally signed. 
 JWTs can be signed using a secret algorithm with the HS256 (HMAC) or RSA algorithm.
