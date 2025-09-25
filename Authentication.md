@@ -1,4 +1,20 @@
+### Interview questions
+* Type of Auth in .net code
+* can we use Header key base with jwt or add any custom value in header? how to handle
+* what is Multifact Auth
+* how to manage Authrization in .net core
+* how to Generate token?
+* after token expire how it works
+* if i copy token and and request with same url, will it work, if yes how we restric this
+* what is refress token how it works
+* where we store jwt token (in client side)
+
+[JWT Token](https://chatgpt.com/share/68d4ae8e-a914-8007-bc6a-c448ca5980c9)
+
+***
+
 ## Authentication:
+
 Authentication is the process of verifying the identity of a user or application trying to access the application/API.There are different authentication mechanisms you can use in .NET Core, such as: 
 
 ### Cookie Authentication:
@@ -151,15 +167,7 @@ If valid → issue full authentication cookie (or JWT).
 
 If invalid → reject and ask again.
 
-### Interview questions
-* Type of Auth in .net code
-* can we use Header key base with jwt or add any custom value in header? how to handle
-* what is Multifact Auth
-* how to manage Authrization in .net core
-* how to Generate token?
-* after token expire how it works
-* if i copy token and and request with same url, will it work, if yes how we restric this
-* what is refress token how it works
+
 
 ### Authorization (Roles & Policies)
 In ASP.NET Core, once authentication (who you are) is done, authorization (what you can access) comes into play.
