@@ -108,3 +108,45 @@ Windows authentication allows users to log in with their Windows credentials.
 
      services.AddAuthentication(NegotiateDefaults.AuthenticationScheme)
     .AddNegotiate();
+
+### What is Multi-factor (multi-cast) Authentication?
+
+I think you mean Multi-Factor Authentication (MFA) (sometimes people call it multi-step or multi-layer authentication).
+
+It means more than one authentication factor is required.
+
+Example:
+
+First factor → Something you know (Password, JWT, API Key).
+
+Second factor → Something you have (OTP via SMS/Email/App, Authenticator code).
+
+Optional third → Something you are (Biometric, fingerprint, face).
+
+2. Flow for OTP-based authentication after first login
+
+Step 1: User login (username/password or any auth)
+
+Validate credentials.
+
+If valid → mark user as "partially authenticated".
+
+Redirect to OTP verification page.
+
+Step 2: Generate OTP
+
+Generate 6-digit random code.
+
+Store in DB / cache (with expiry, e.g. 5 minutes).
+
+Send via Email/SMS.
+
+Step 3: Verify OTP
+
+User enters OTP.
+
+Validate OTP against DB/cache.
+
+If valid → issue full authentication cookie (or JWT).
+
+If invalid → reject and ask again.
